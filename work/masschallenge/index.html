@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rethinking the MassChallenge Hub, Dave Aiello</title>
+  <meta name="description" content="Concept work: a MassChallenge alum's redesign of the Hub in Propellant, MassChallenge's design system, for founders, experts and program staff.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .wide { margin: 24px 0 0; }
+    .wide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .wide figcaption { font-size: 13px; color: var(--text-3); margin-top: 8px; }
+    .decision.stack { grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
+    .decision.stack p { max-width: 680px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 15px; }
+    .jump a { color: var(--accent); }
+    .findings { margin-top: 24px; }
+    .old-nav { align-items: flex-start; }
+    .old-nav figure { max-width: 240px; }
+    .old-nav img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .shots.phones img { display: block; width: 100%; height: auto; }
+    .shots.phones.row { margin-top: 24px; justify-content: flex-start; }
+    @media (max-width: 720px) { .shots.phones.row { flex-wrap: wrap; justify-content: center; } .shots.phones.row figure { flex: 0 0 calc(50% - 5px); } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="name" href="/">Dave Aiello</a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="/" aria-current="page">Design</a>
+        <a href="/development/">Development</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-head wrap">
+      <h1>Rethinking the MassChallenge Hub, as an alum</h1>
+      <p class="lede">I went through MassChallenge as a founder and used the Hub, its online community for founders, experts and alumni. When MassChallenge started hiring a designer to rebuild the platform it runs its programs on, I spent a weekend working out what I'd change and how far I'd take it.</p>
+      <dl class="facts-row">
+        <div><dt>Type</dt><dd>Concept work. MassChallenge didn't ask for it.</dd></div>
+        <div><dt>Platform</dt><dd>Web, at desktop and phone widths</dd></div>
+        <div><dt>My role</dt><dd>The audit, the brief, the direction and the design decisions, in Figma</dd></div>
+        <div><dt>Design system</dt><dd>Propellant, MassChallenge's open-source design system</dd></div>
+      </dl>
+      <nav class="jump" aria-label="On this page">
+        <a href="#today">The Hub today</a>
+        <a href="#levels">Four levels of change</a>
+        <a href="#founders">Founders</a>
+        <a href="#experts">Experts</a>
+        <a href="#team">Program team</a>
+        <a href="#process">How I worked</a>
+      </nav>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <figure class="hero-figure">
+          <img src="img/hero.webp" alt="The redesigned founder dashboard on a desktop and a phone: the program's five stages across the top, then things to do this week, people who can help and the calendar" width="1600" height="900">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>Why I did this</h2>
+        <p>MassChallenge is rebuilding the web app it uses to run its accelerator programs, on top of its own design system, Propellant. In public posts about the role, the team names three things the rebuild should improve: how founders find the right people, how experts give their time, and how much time program teams get to spend with founders.</p>
+        <p>I've been on the founder side of all three, as a MassChallenge alum. I've only seen the member side. I haven't seen the tools staff use, so the staff screens below are informed guesses, and I say so where it matters.</p>
+      </div>
+    </section>
+
+    <section class="section" id="today">
+      <div class="wrap">
+        <h2>The Hub today</h2>
+        <p class="muted">The Hub does its job, and there's a lot in it. These are the places where I slowed down as a member.</p>
+
+        <div class="decision">
+          <div>
+            <h3>About 30 links, and the same names more than once</h3>
+            <p>The sidebar and top bar hold about 30 links. Each program space adds the same six links again, so Resource Library, Directory, Events and Announcements each appear three times. It takes a moment to work out which one you want.</p>
+          </div>
+          <div class="shots old-nav">
+            <figure><img src="img/old-sidebar.webp" alt="The top of the Hub's sidebar: Feed, then a program space with six locked links, then Getting Started, Community Hub and Resources groups" loading="lazy" width="393" height="1212"><figcaption>Sidebar, top</figcaption></figure>
+            <figure><img src="img/old-sidebar-bottom.webp" alt="The bottom of the Hub's sidebar: the rest of Resources, a second program space with six locked links, and a Links group" loading="lazy" width="400" height="914"><figcaption>Sidebar, bottom</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>Locked links that open anyway</h3>
+            <p>Every program link in the sidebar has a lock icon. I'm an alum and not in a current program, so I expected those pages to be closed to me. Clicking Program Overview opened the page anyway, so the lock doesn't tell you what you can and can't open.</p>
+            <p>The page itself still shows its template text: a heading that reads Banner Heading, a Buy Now button, a placeholder where the number of startups should be, and a description of the climate program under the Security &amp; Resiliency program's name. In a rebuild I'd have the product fill a program page from the program's own details, so there's no template for anyone to forget.</p>
+          </div>
+          <figure class="wide"><img src="img/old-program-overview.webp" alt="The Program Overview page for the 2026 Security and Resiliency Traction program, selected in the sidebar with a lock icon. The page shows a Banner Heading placeholder, a Banner Description line, a Buy Now button, and welcome text for the US Early Stage Climate Program with the number of startups left as a placeholder" loading="lazy" width="1600" height="719"><figcaption>Program Overview, from my own account. The capture is cut off on the right.</figcaption></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>Three ways to reach events, and colors that mean something else</h3>
+            <p>Events live in the top bar, in the Community Hub group and in each program space. On this page the sidebar says I'm on MassChallenge Events while the top bar says I'm on Home.</p>
+            <p>The top bar marks the current tab in magenta, which Propellant keeps for errors and destructive actions. The banner sets white capitals on MassChallenge blue. Propellant's own guidance puts white on that blue at 2.8 to 1, under the 4.5 to 1 it asks for.</p>
+          </div>
+          <figure class="wide"><img src="img/old-events.webp" alt="The Hub's Events page in its dark theme: the sidebar on the left with MassChallenge Events selected, a top bar with Home highlighted in magenta, a blue banner with EVENTS in white capitals, and an empty list of upcoming events" loading="lazy" width="1600" height="656"><figcaption>The Events page, from my own account. I took this on a very wide monitor, which is where the empty space in the middle comes from. Member photos are blurred.</figcaption></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>Counting before redesigning</h3>
+            <p>Before drawing anything I listed every link and marked the repeats. The same content fits in seven destinations, and each one answers a question a member arrives with.</p>
+            <p>It looks like the Hub runs on a hosted community platform, so most of what I've listed is that platform's defaults and not a choice anyone at MassChallenge made. That's a good argument for the rebuild they're planning.</p>
+          </div>
+          <figure class="wide"><img src="img/nav-before-after.webp" alt="Navigation, before and after. Today: about 30 links in five groups, with repeated names marked. Proposed: seven destinations, Home, People, Events, Discussions, Resources, Your program and Team support, each with a line on what it absorbs" loading="lazy" width="1440" height="745"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>Working inside Propellant</h2>
+        <p>Propellant is open source, so I read its tokens, components and writing rules before drawing anything. I wanted the result to look like something MassChallenge's own team could have made, so every screen follows the same rules:</p>
+        <ul>
+          <li>Propellant Sans in sentence case everywhere. No display capitals inside the product.</li>
+          <li>Teal means you can click it. Magenta is only for errors and destructive actions.</li>
+          <li>A status is always a word. It never depends on color alone.</li>
+          <li>Text contrast of at least 4.5 to 1.</li>
+          <li>Plain, direct copy, with a verb on every button.</li>
+          <li>Components and tokens from the system first. Nothing new unless a workflow needs it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="levels">
+      <div class="wrap">
+        <h2>Four levels of change</h2>
+        <p class="muted">I don't know how much change the team wants, so I drew four answers to the same brief, from the least change to the most.</p>
+
+        <div class="decision stack">
+          <div>
+            <h3>1. Refine: the same structure, cleaned up</h3>
+            <p>Every link and the feed stay where they are. What changes is the surface: a light theme, Propellant's type and color, real icons in place of locks, and a role badge next to each name. This is what could ship without moving anything.</p>
+          </div>
+          <figure class="wide"><img src="img/d1-feed.webp" alt="The feed in a light theme with the existing sidebar groups, a pinned welcome post, two member posts with role badges, and trending posts and upcoming events on the right" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>2. Restructure: seven destinations instead of 30 links</h3>
+            <p>The sidebar shrinks to Home, People, Events, Discussions and Resources, plus your program and Team support. Home leads with your week and your program, and the community feed moves below them.</p>
+          </div>
+          <figure class="wide"><img src="img/d2-home.webp" alt="A Home page with a short sidebar, a This week list with an RSVP and a milestone update, a program card showing week 2 of 12, community posts, and people to meet on the right" loading="lazy" width="1440" height="1066"></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>3. Reimagine: start from the program, not the feed</h3>
+            <p>A founder joins a program to get somewhere in twelve weeks. So Home shows where you are in the program, the next three things to do, and the experts you're working with. The feed becomes one destination among several.</p>
+          </div>
+          <figure class="wide"><img src="img/d3-home.webp" alt="A founder Home page with the five program stages across the top, three next steps each with one button, a list of the founder's experts, and this week's dates and a note from the program team on the right" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>4. Reimagine, second take: the week as a board</h3>
+            <p>The same idea, laid out as three columns: what to do this week, who can help, and what's on the calendar. Navigation drops to a narrow rail, and Ask for help is the one primary button on the page. I took this version the furthest. The rest of this page comes from it, apart from three of the phone screens.</p>
+          </div>
+          <figure class="wide"><img src="img/d4-dashboard.webp" alt="The founder dashboard as a board: To do this week with four tasks, People who can help with three experts and their open times, and On your calendar with four dates and two notes from the program team" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="founders">
+      <div class="wrap">
+        <h2>Founders: finding the right people</h2>
+        <p class="muted">Today the starting point is a directory with more than a thousand members. I wanted a founder to start from the problem and let the product suggest the people.</p>
+
+        <div class="decision stack">
+          <div>
+            <h3>Ask for help</h3>
+            <p>You say what you need in a sentence or two and link it to a milestone. The right side suggests people from your program who've done it before, with the reason and their open times. A short list at the bottom says what happens after you send it, so nobody is left wondering whether the request went anywhere.</p>
+          </div>
+          <figure class="wide"><img src="img/ask.webp" alt="The Ask for help form with a request about pricing a first enterprise pilot, a topic, a linked milestone, when and format options, and three suggested experts on the right with two selected, above a What happens next list" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>Experts grouped by what you asked for</h3>
+            <p>The experts page is organized around your open asks, not the alphabet. Each card gives one line on why this person fits and when they're next free, and the button requests a session. The full directory is still one tab away.</p>
+          </div>
+          <figure class="wide"><img src="img/experts.webp" alt="The Experts page with three columns, one for each open ask: pricing a first enterprise pilot, passing a security review and raising a seed round, each listing matching experts with a Request session button" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>On a phone</h3>
+            <p>These are mobile web screens, the same app in a phone browser, so there's nothing to install. The board's three columns become three tabs. Finding an expert and requesting a time is a list, a profile and one button.</p>
+            <p class="small">The first screen is from the board version. The other two are from the first Reimagine version.</p>
+          </div>
+          <div class="shots phones row">
+            <figure><img src="img/m-dashboard.webp" alt="The founder dashboard on a phone with To do, People and Calendar tabs, four tasks and an Ask for help button" loading="lazy" width="390" height="844"><figcaption>This week</figcaption></figure>
+            <figure><img src="img/m-find.webp" alt="Find an expert on a phone: a search field, topic filters, two experts matched to the founder's milestone and three more below" loading="lazy" width="390" height="844"><figcaption>Find an expert</figcaption></figure>
+            <figure><img src="img/m-profile.webp" alt="An expert's profile on a phone: why you are matched, three open times with one selected, a field for what you want help with and a Request session button" loading="lazy" width="390" height="844"><figcaption>Request a session</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experts">
+      <div class="wrap">
+        <h2>Experts: giving time</h2>
+        <p class="muted">An expert's time is what the whole program runs on, so their side should take as little of it as possible.</p>
+
+        <div class="decision stack">
+          <div>
+            <h3>An expert's week</h3>
+            <p>The top line shows the hours they've given against the hours they offered, in their own numbers. Requests arrive with the founder's question and a proposed time, so the answer is Accept or Suggest another time. The founders they're already helping are on the right, with when they last met.</p>
+          </div>
+          <figure class="wide"><img src="img/expert-dashboard.webp" alt="An expert's dashboard: 3 of 6 hours given this month, two requests with Accept and Suggest another time, this week's sessions and offered open times, and three founders they are helping" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+
+        <div class="decision">
+          <div>
+            <h3>The same on a phone</h3>
+            <p>I'd expect many experts to answer between meetings. The phone version puts their hours and the requests waiting for them first, so a reply takes two taps.</p>
+            <p class="small">From the first Reimagine version.</p>
+          </div>
+          <div class="shots phones">
+            <figure><img src="img/m-expert-home.webp" alt="An expert's home on a phone: 3 of 6 hours given, two requests waiting and two upcoming sessions" loading="lazy" width="390" height="844"><figcaption>Expert home</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap">
+        <h2>Program team: more time with founders</h2>
+        <p class="note">I haven't seen the tools program staff use today. These two screens are my guess at the work, from what I saw as a founder. They're the first thing I'd check with the team.</p>
+
+        <div class="decision stack">
+          <div>
+            <h3>Matching</h3>
+            <p>If matching founders with experts is done by hand, it's probably a spreadsheet and a lot of email. Here it's three columns: founders with no match yet and how long they've waited, suggested pairs with the reason for each, and confirmed pairs. A program manager can confirm one pair, change it, or confirm every suggestion at once.</p>
+          </div>
+          <figure class="wide"><img src="img/matching.webp" alt="The Matching page for a program manager: 18 confirmed, 3 suggested and 3 with no match yet, shown as three columns, with Confirm and Change on each suggested pair and a Confirm all suggested button" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+
+        <div class="decision stack">
+          <div>
+            <h3>Insights that follow the three goals</h3>
+            <p>The three columns are the team's three goals in the same order: founders find the right people, experts give their time, and the team spends time with founders. Each column ends in a list of people to act on, like founders still waiting or experts with open hours. The numbers are invented to show the shape.</p>
+          </div>
+          <figure class="wide"><img src="img/insights.webp" alt="The Insights page with three columns: 18 of 24 founders matched with time to first match by topic, 46 of 76 expert hours used by topic, and 18 hours the team spent with founders, each followed by a short list of people to follow up with" loading="lazy" width="1440" height="1024"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>One detail: pills and badges</h2>
+        <div class="decision stack">
+          <div>
+            <h3>A pill should always mean you can click it</h3>
+            <p>Halfway through I questioned the pill-shaped buttons, because they've become a default look. I checked, and Propellant requires them, so the buttons stayed. But checking turned up a real problem: role and status badges were pills too, so a label like Founder looked just as clickable as a filter.</p>
+            <p>I changed badges to a 4 pixel corner and left buttons, filter chips and segmented controls as pills. Now the shape tells you what you can press.</p>
+          </div>
+          <figure class="wide"><img src="img/badges.webp" alt="A Members and access table for staff, with pill-shaped filter chips and buttons, and role and status badges with small square corners" loading="lazy" width="1440" height="1024"><figcaption>Members and access, from the Restructure version. Filters and buttons are pills. Roles and statuses aren't.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap prose">
+        <h2>How I worked</h2>
+        <ul>
+          <li>I started from my own account. I took screenshots of the Hub's main pages, listed what slowed me down, and counted the navigation.</li>
+          <li>I read Propellant's public repository for its tokens, components and writing rules before drawing.</li>
+          <li>I worked in Figma with Claude, an AI assistant. It drafted the screens from Propellant's tokens and components and wrote the sample content. I set the brief, chose the four levels, reviewed each pass and made the calls, like questioning the pills and asking for a second take on Reimagine.</li>
+          <li>The last version was checked layer by layer against Propellant's rules for type, color and copy.</li>
+          <li>All of this took one weekend. That speed is the reason to use AI here. It let me compare four directions when I'd normally have time for one.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>What I'd do first</h2>
+        <p>None of this has been in front of a user. Before taking any of it further, I'd want answers to these:</p>
+        <ul>
+          <li>How does matching work today? Do staff do it, do founders choose for themselves, or both?</li>
+          <li>What do program staff do by hand every week that the product could do for them?</li>
+          <li>What makes an expert say yes to a request, and what makes them stop answering?</li>
+          <li>Which parts of the community do founders come back for after their program ends?</li>
+        </ul>
+        <p>Then I'd build one workflow as a clickable prototype, from asking for help to a confirmed session, and watch five founders and a few experts use it.</p>
+        <p class="small">This is concept work. MassChallenge didn't commission or review it. The Hub screenshots are from my own member account, with member photos blurred. The people, startups and numbers in my screens are made up. The MassChallenge name and logo belong to MassChallenge.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><a href="/">All work</a></span>
+      <span><a href="/about/#contact">Contact</a></span>
+    </div>
+  </footer>
+</body>
+</html>
