@@ -18,10 +18,31 @@
     .decision.stack p { max-width: 680px; }
     .jump { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 15px; }
     .jump a { color: var(--accent); }
-    .findings { margin-top: 24px; }
-    .old-nav { align-items: flex-start; }
+    .case-head h1, .section h2, .section h3, .lede { text-wrap: balance; }
+    .section p, .section li, .section figcaption { text-wrap: pretty; }
+    .section > .wrap > p.muted, .section .note { text-wrap: balance; }
+    .decision.center { align-items: center; }
+    .counts { margin: 20px 0 0; max-width: 360px; border-top: 1px solid var(--line); }
+    .counts div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .counts dt { color: var(--text); }
+    .counts dd { margin: 0; color: var(--text-2); }
+    .decision { align-items: start; }
+    .decision.stack figure.wide, .decision.stack .shots { margin-top: 24px; }
+    .old-nav { align-items: flex-start; justify-content: flex-end; }
     .old-nav figure { max-width: 240px; }
     .old-nav img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 32px; }
+    .options figure { margin: 0; }
+    .options img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 1024; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .options figcaption { margin-top: 12px; }
+    .options h3 { font-size: 16px; margin: 0 0 4px; }
+    .options p { margin: 0; color: var(--text-2); font-size: 15px; max-width: 46ch; }
+    .chosen { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--accent); }
+    .why { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .why h3 { margin-bottom: 10px; }
+    .why p { color: var(--text-2); }
+    .wide.detail { margin-top: 0; }
+    @media (max-width: 720px) { .options { grid-template-columns: 1fr; } .old-nav { justify-content: center; } .wide.detail { margin-top: 24px; } }
     .shots.phones img { display: block; width: 100%; height: auto; }
     .shots.phones.row { margin-top: 24px; justify-content: flex-start; }
     @media (max-width: 720px) { .shots.phones.row { flex-wrap: wrap; justify-content: center; } .shots.phones.row figure { flex: 0 0 calc(50% - 5px); } }
@@ -42,7 +63,7 @@
   <main>
     <section class="case-head wrap">
       <h1>Rethinking the MassChallenge Hub, as an alum</h1>
-      <p class="lede">I went through MassChallenge as a founder and used the Hub, its online community for founders, experts and alumni. When MassChallenge started hiring a designer to rebuild the platform it runs its programs on, I spent a weekend working out what I'd change and how far I'd take it.</p>
+      <p class="lede">I'm a MassChallenge alum, which gives me access to the Hub, its online community for founders, experts and alumni. When MassChallenge started hiring a designer to rebuild the platform it runs its programs on, I spent a weekend working out what I'd change and how far I'd take it.</p>
       <dl class="facts-row">
         <div><dt>Type</dt><dd>Concept work. MassChallenge didn't ask for it.</dd></div>
         <div><dt>Platform</dt><dd>Web, at desktop and phone widths</dd></div>
@@ -51,7 +72,7 @@
       </dl>
       <nav class="jump" aria-label="On this page">
         <a href="#today">The Hub today</a>
-        <a href="#levels">Four levels of change</a>
+        <a href="#levels">Four options</a>
         <a href="#founders">Founders</a>
         <a href="#experts">Experts</a>
         <a href="#team">Program team</a>
@@ -62,7 +83,7 @@
     <section class="section">
       <div class="wrap">
         <figure class="hero-figure">
-          <img src="img/hero.webp" alt="The redesigned founder dashboard on a desktop and a phone: the program's five stages across the top, then things to do this week, people who can help and the calendar" width="1600" height="900">
+          <img src="img/hero.webp" alt="The redesigned founder Home on a desktop and a phone: where you are in the program, the next steps, your experts and this week's dates" width="1600" height="900">
         </figure>
       </div>
     </section>
@@ -78,16 +99,22 @@
     <section class="section" id="today">
       <div class="wrap">
         <h2>The Hub today</h2>
-        <p class="muted">The Hub does its job, and there's a lot in it. These are the places where I slowed down as a member.</p>
+        <p class="muted">The Hub does its job. These are the places where I slowed down as a member.</p>
 
         <div class="decision">
           <div>
             <h3>About 30 links, and the same names more than once</h3>
-            <p>The sidebar and top bar hold about 30 links. Each program space adds the same six links again, so Resource Library, Directory, Events and Announcements each appear three times. It takes a moment to work out which one you want.</p>
+            <p>The sidebar and top bar hold about 30 links. Each program space adds the same six links again, so the same names keep coming back in the sidebar. It takes a moment to work out which one you want.</p>
+            <dl class="counts">
+              <div><dt>Resource Library</dt><dd>3 times</dd></div>
+              <div><dt>Directory</dt><dd>3 times</dd></div>
+              <div><dt>Events</dt><dd>3 times</dd></div>
+              <div><dt>Announcements</dt><dd>3 times</dd></div>
+            </dl>
           </div>
           <div class="shots old-nav">
             <figure><img src="img/old-sidebar.webp" alt="The top of the Hub's sidebar: Feed, then a program space with six locked links, then Getting Started, Community Hub and Resources groups" loading="lazy" width="393" height="1212"><figcaption>Sidebar, top</figcaption></figure>
-            <figure><img src="img/old-sidebar-bottom.webp" alt="The bottom of the Hub's sidebar: the rest of Resources, a second program space with six locked links, and a Links group" loading="lazy" width="400" height="914"><figcaption>Sidebar, bottom</figcaption></figure>
+            <figure><img src="img/old-sidebar-bottom.webp" alt="The bottom of the Hub's sidebar: the rest of Resources, a second program space with six locked links, and a Links group" loading="lazy" width="393" height="1212"><figcaption>Sidebar, bottom</figcaption></figure>
           </div>
         </div>
 
@@ -137,39 +164,34 @@
 
     <section class="section" id="levels">
       <div class="wrap">
-        <h2>Four levels of change</h2>
-        <p class="muted">I don't know how much change the team wants, so I drew four answers to the same brief, from the least change to the most.</p>
+        <h2>Four options, one choice</h2>
+        <p class="muted">I didn't know how much change the team wants, so I drew four answers to the same brief, from the least change to the most.</p>
 
-        <div class="decision stack">
-          <div>
-            <h3>1. Refine: the same structure, cleaned up</h3>
-            <p>Every link and the feed stay where they are. What changes is the surface: a light theme, Propellant's type and color, real icons in place of locks, and a role badge next to each name. This is what could ship without moving anything.</p>
-          </div>
-          <figure class="wide"><img src="img/d1-feed.webp" alt="The feed in a light theme with the existing sidebar groups, a pinned welcome post, two member posts with role badges, and trending posts and upcoming events on the right" loading="lazy" width="1440" height="1024"></figure>
+        <div class="options">
+          <figure>
+            <img src="img/d1-feed.webp" alt="The feed in a light theme with the existing sidebar groups, a pinned welcome post, member posts with role badges, and trending posts and upcoming events on the right" loading="lazy" width="1440" height="1024">
+            <figcaption><h3>1. Refine</h3><p>The same structure in Propellant's type and color, with a light theme. It could ship without moving anything.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="img/d2-home.webp" alt="A Home page with a short sidebar, a This week list, a program card showing week 2 of 12, community posts, and people to meet on the right" loading="lazy" width="1440" height="1066">
+            <figcaption><h3>2. Restructure</h3><p>About 30 links become seven destinations, and Home leads with your week before the feed.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="img/d3-home.webp" alt="A founder Home page with the five program stages across the top, three next steps each with one button, the founder's experts, and this week's dates on the right" loading="lazy" width="1440" height="1024">
+            <figcaption><h3>3. Reimagine <span class="chosen">The one I chose</span></h3><p>Home starts from the program: where you are, what's next and who can help.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="img/d4-dashboard.webp" alt="The founder dashboard as a board with three columns: to do this week, people who can help, and the calendar, with navigation as a narrow strip of icons" loading="lazy" width="1440" height="1024">
+            <figcaption><h3>4. Reimagine as a board</h3><p>The same idea as three columns, with navigation reduced to a strip of icons.</p></figcaption>
+          </figure>
         </div>
 
-        <div class="decision stack">
-          <div>
-            <h3>2. Restructure: seven destinations instead of 30 links</h3>
-            <p>The sidebar shrinks to Home, People, Events, Discussions and Resources, plus your program and Team support. Home leads with your week and your program, and the community feed moves below them.</p>
-          </div>
-          <figure class="wide"><img src="img/d2-home.webp" alt="A Home page with a short sidebar, a This week list with an RSVP and a milestone update, a program card showing week 2 of 12, community posts, and people to meet on the right" loading="lazy" width="1440" height="1066"></figure>
-        </div>
-
-        <div class="decision stack">
-          <div>
-            <h3>3. Reimagine: start from the program, not the feed</h3>
-            <p>A founder joins a program to get somewhere in twelve weeks. So Home shows where you are in the program, the next three things to do, and the experts you're working with. The feed becomes one destination among several.</p>
-          </div>
-          <figure class="wide"><img src="img/d3-home.webp" alt="A founder Home page with the five program stages across the top, three next steps each with one button, a list of the founder's experts, and this week's dates and a note from the program team on the right" loading="lazy" width="1440" height="1024"></figure>
-        </div>
-
-        <div class="decision stack">
-          <div>
-            <h3>4. Reimagine, second take: the week as a board</h3>
-            <p>The same idea, laid out as three columns: what to do this week, who can help, and what's on the calendar. Navigation drops to a narrow rail, and Ask for help is the one primary button on the page. I took this version the furthest. The rest of this page comes from it, apart from three of the phone screens.</p>
-          </div>
-          <figure class="wide"><img src="img/d4-dashboard.webp" alt="The founder dashboard as a board: To do this week with four tasks, People who can help with three experts and their open times, and On your calendar with four dates and two notes from the program team" loading="lazy" width="1440" height="1024"></figure>
+        <div class="why prose">
+          <h3>Why I chose the third</h3>
+          <p>The first two make the Hub easier to use, but they keep it a community site with a feed at the center. The three things the rebuild is meant to improve aren't about a feed. They're about a founder getting through a program with the right people around them.</p>
+          <p>The third starts there. A founder opens it and sees where they are in the program, what's due next and which expert to talk to. Experts and program staff get the same treatment for their own work.</p>
+          <p>The fourth has the same idea, and I like how much it fits on one screen. But its navigation is icons without labels, which people have to learn, and three columns leave the eye to choose where to start. The third keeps a labeled sidebar and one clear order down the page. It's also the closest to Propellant's standard app layout, which should make it the quickest to build.</p>
+          <p>Everything below is the third option.</p>
         </div>
       </div>
     </section>
@@ -177,32 +199,31 @@
     <section class="section" id="founders">
       <div class="wrap">
         <h2>Founders: finding the right people</h2>
-        <p class="muted">Today the starting point is a directory with more than a thousand members. I wanted a founder to start from the problem and let the product suggest the people.</p>
+        <p class="muted">Today the starting point is a directory with more than a thousand members. I wanted a founder to start from where they are in the program and let the product suggest the people.</p>
 
         <div class="decision stack">
           <div>
-            <h3>Ask for help</h3>
-            <p>You say what you need in a sentence or two and link it to a milestone. The right side suggests people from your program who've done it before, with the reason and their open times. A short list at the bottom says what happens after you send it, so nobody is left wondering whether the request went anywhere.</p>
+            <h3>Home starts from the program</h3>
+            <p>Home shows where you are in the twelve weeks, then the next three things to do, each with one button. Below that are the experts you're already working with and one suggested for your next milestone. The week's dates and the latest note from the program team sit on the right.</p>
           </div>
-          <figure class="wide"><img src="img/ask.webp" alt="The Ask for help form with a request about pricing a first enterprise pilot, a topic, a linked milestone, when and format options, and three suggested experts on the right with two selected, above a What happens next list" loading="lazy" width="1440" height="1024"></figure>
+          <figure class="wide"><img src="img/d3-home.webp" alt="Founder Home: Good morning, Priya, week 2 of 12. The five program stages with Mentor matching current, three next steps, a Your experts list with three experts, this week's dates and a note from the program manager" loading="lazy" width="1440" height="1024"></figure>
         </div>
 
         <div class="decision stack">
           <div>
-            <h3>Experts grouped by what you asked for</h3>
-            <p>The experts page is organized around your open asks, not the alphabet. Each card gives one line on why this person fits and when they're next free, and the button requests a session. The full directory is still one tab away.</p>
+            <h3>Experts matched to your milestones</h3>
+            <p>The experts list opens on people suggested for you, and each row says why: the milestone they match, or that they're already your expert. Requesting a session happens in a panel beside the list, so you keep your place. You say what you need, pick one of the expert's open times and send. A line under the field tells you the expert reads it before accepting.</p>
           </div>
-          <figure class="wide"><img src="img/experts.webp" alt="The Experts page with three columns, one for each open ask: pricing a first enterprise pilot, passing a security review and raising a seed round, each listing matching experts with a Request session button" loading="lazy" width="1440" height="1024"></figure>
+          <figure class="wide"><img src="img/d3-experts.webp" alt="The Experts page with topic filters and six experts, each with the milestone they match. A panel on the right requests a session with Marcus Bell: why this match, what you want help with, the milestone, three times to pick from and a Send request button" loading="lazy" width="1440" height="1024"></figure>
         </div>
 
         <div class="decision stack">
           <div>
             <h3>On a phone</h3>
-            <p>These are mobile web screens, the same app in a phone browser, so there's nothing to install. The board's three columns become three tabs. Finding an expert and requesting a time is a list, a profile and one button.</p>
-            <p class="small">The first screen is from the board version. The other two are from the first Reimagine version.</p>
+            <p>These are mobile web screens, the same app in a phone browser, so there's nothing to install. Home keeps the desktop's order: where you are, what's next, this week. Finding an expert and requesting a time is a list, a profile and one button.</p>
           </div>
           <div class="shots phones row">
-            <figure><img src="img/m-dashboard.webp" alt="The founder dashboard on a phone with To do, People and Calendar tabs, four tasks and an Ask for help button" loading="lazy" width="390" height="844"><figcaption>This week</figcaption></figure>
+            <figure><img src="img/m-home.webp" alt="Founder Home on a phone: Mentor matching, week 2 of 12, three next steps and this week's dates" loading="lazy" width="390" height="844"><figcaption>Home</figcaption></figure>
             <figure><img src="img/m-find.webp" alt="Find an expert on a phone: a search field, topic filters, two experts matched to the founder's milestone and three more below" loading="lazy" width="390" height="844"><figcaption>Find an expert</figcaption></figure>
             <figure><img src="img/m-profile.webp" alt="An expert's profile on a phone: why you are matched, three open times with one selected, a field for what you want help with and a Request session button" loading="lazy" width="390" height="844"><figcaption>Request a session</figcaption></figure>
           </div>
@@ -217,17 +238,16 @@
 
         <div class="decision stack">
           <div>
-            <h3>An expert's week</h3>
-            <p>The top line shows the hours they've given against the hours they offered, in their own numbers. Requests arrive with the founder's question and a proposed time, so the answer is Accept or Suggest another time. The founders they're already helping are on the right, with when they last met.</p>
+            <h3>An expert's home</h3>
+            <p>The first line says what they've given: 6 hours to 4 startups this month. Requests arrive with the founder's question and a proposed time, so the answer is Accept or Suggest another time. Availability is on the right in the expert's own terms, hours a month, days and session length, with one switch to pause new requests.</p>
           </div>
-          <figure class="wide"><img src="img/expert-dashboard.webp" alt="An expert's dashboard: 3 of 6 hours given this month, two requests with Accept and Suggest another time, this week's sessions and offered open times, and three founders they are helping" loading="lazy" width="1440" height="1024"></figure>
+          <figure class="wide"><img src="img/d3-expert-home.webp" alt="An expert's Home: three requests each with Suggest another time and Accept, three upcoming sessions, an availability card showing 6 of 8 hours given, and the four startups they support" loading="lazy" width="1440" height="1024"></figure>
         </div>
 
-        <div class="decision">
+        <div class="decision center">
           <div>
             <h3>The same on a phone</h3>
             <p>I'd expect many experts to answer between meetings. The phone version puts their hours and the requests waiting for them first, so a reply takes two taps.</p>
-            <p class="small">From the first Reimagine version.</p>
           </div>
           <div class="shots phones">
             <figure><img src="img/m-expert-home.webp" alt="An expert's home on a phone: 3 of 6 hours given, two requests waiting and two upcoming sessions" loading="lazy" width="390" height="844"><figcaption>Expert home</figcaption></figure>
@@ -243,18 +263,18 @@
 
         <div class="decision stack">
           <div>
-            <h3>Matching</h3>
-            <p>If matching founders with experts is done by hand, it's probably a spreadsheet and a lot of email. Here it's three columns: founders with no match yet and how long they've waited, suggested pairs with the reason for each, and confirmed pairs. A program manager can confirm one pair, change it, or confirm every suggestion at once.</p>
+            <h3>The cohort in one table</h3>
+            <p>Each startup gets one row: its current milestone and status, its last expert session and its next one. The three that need attention are called out above the table and tagged in it, so a program manager can see who hasn't met an expert yet without opening anything.</p>
           </div>
-          <figure class="wide"><img src="img/matching.webp" alt="The Matching page for a program manager: 18 confirmed, 3 suggested and 3 with no match yet, shown as three columns, with Confirm and Change on each suggested pair and a Confirm all suggested button" loading="lazy" width="1440" height="1024"></figure>
+          <figure class="wide"><img src="img/d3-cohort.webp" alt="The Cohort page for a program manager: 24 startups in week 2 of 12, a notice that 3 startups need attention, and a table of startups with current milestone, milestone status, last expert session, next session and a needs attention tag" loading="lazy" width="1440" height="1024"></figure>
         </div>
 
         <div class="decision stack">
           <div>
             <h3>Insights that follow the three goals</h3>
-            <p>The three columns are the team's three goals in the same order: founders find the right people, experts give their time, and the team spends time with founders. Each column ends in a list of people to act on, like founders still waiting or experts with open hours. The numbers are invented to show the shape.</p>
+            <p>Insights asks the team's three questions in order: are founders meeting experts, are experts contributing, and is the team's time going to founders. Each answer is one number with the detail beside it and, where it helps, an action, like suggesting a match for a startup with no session yet. The numbers are invented to show the shape.</p>
           </div>
-          <figure class="wide"><img src="img/insights.webp" alt="The Insights page with three columns: 18 of 24 founders matched with time to first match by topic, 46 of 76 expert hours used by topic, and 18 hours the team spent with founders, each followed by a short list of people to follow up with" loading="lazy" width="1440" height="1024"></figure>
+          <figure class="wide"><img src="img/d3-insights.webp" alt="The Insights page with three cards: 31 sessions held with a list of startups with no session yet, 22 of 38 experts contributing with hours given by expertise, and 23 of 25 support questions answered within a business day with where the team's time went" loading="lazy" width="1440" height="1024"></figure>
         </div>
       </div>
     </section>
@@ -262,13 +282,13 @@
     <section class="section">
       <div class="wrap">
         <h2>One detail: pills and badges</h2>
-        <div class="decision stack">
+        <div class="decision">
           <div>
             <h3>A pill should always mean you can click it</h3>
-            <p>Halfway through I questioned the pill-shaped buttons, because they've become a default look. I checked, and Propellant requires them, so the buttons stayed. But checking turned up a real problem: role and status badges were pills too, so a label like Founder looked just as clickable as a filter.</p>
+            <p>Halfway through I questioned the pill-shaped buttons, because they've become a default look. I checked, and Propellant requires them, so the buttons stayed. But checking turned up a real problem: role and status badges were pills too, so a label like Expert looked just as clickable as a filter.</p>
             <p>I changed badges to a 4 pixel corner and left buttons, filter chips and segmented controls as pills. Now the shape tells you what you can press.</p>
           </div>
-          <figure class="wide"><img src="img/badges.webp" alt="A Members and access table for staff, with pill-shaped filter chips and buttons, and role and status badges with small square corners" loading="lazy" width="1440" height="1024"><figcaption>Members and access, from the Restructure version. Filters and buttons are pills. Roles and statuses aren't.</figcaption></figure>
+          <figure class="wide detail"><img src="img/d3-badges.webp" alt="Part of the Experts page: a row of pill-shaped topic filters above two experts, each with an Expert badge that has small square corners" loading="lazy" width="696" height="330"><figcaption>The filters are pills. The Expert labels aren't.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -279,8 +299,8 @@
         <ul>
           <li>I started from my own account. I took screenshots of the Hub's main pages, listed what slowed me down, and counted the navigation.</li>
           <li>I read Propellant's public repository for its tokens, components and writing rules before drawing.</li>
-          <li>I worked in Figma with Claude, an AI assistant. It drafted the screens from Propellant's tokens and components and wrote the sample content. I set the brief, chose the four levels, reviewed each pass and made the calls, like questioning the pills and asking for a second take on Reimagine.</li>
-          <li>The last version was checked layer by layer against Propellant's rules for type, color and copy.</li>
+          <li>I worked in Figma with Claude, an AI assistant. It drafted the screens from Propellant's tokens and components and wrote the sample content. I set the brief, chose the four levels, reviewed each pass and made the calls, like questioning the pills, asking for a second take on the most ambitious option, and picking the third.</li>
+          <li>The screens were checked layer by layer against Propellant's rules for type, color and copy.</li>
           <li>All of this took one weekend. That speed is the reason to use AI here. It let me compare four directions when I'd normally have time for one.</li>
         </ul>
       </div>
